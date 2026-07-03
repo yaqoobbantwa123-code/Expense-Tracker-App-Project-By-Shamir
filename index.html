@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker App Project:</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="./app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Expense Tracker App:</h1>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>Balance:</h3>
+                <p id="balance">Rs. 0</p>
+            </div>
+
+            <div class="card income">
+                <h3>Income:</h3>
+                <p id="income">Rs. 0</p>
+            </div>
+
+            <div class="card expense">
+                <h3>Expense:</h3>
+                <p id="expense">Rs. 0</p>
+            </div>
+
+        </div>
+
+        <form id="transactionForm">
+            <input type="text" id="text" placeholder="Description" required>
+
+            <input type="number" id="amount" placeholder="Amount" required>
+
+            <select  id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <h2>Transaction</h2>
+
+        <ul id="list"></ul>
+        
+    </div>
+</body>
+</html>
