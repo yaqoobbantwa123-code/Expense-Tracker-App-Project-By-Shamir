@@ -9,7 +9,11 @@ const expense = document.getElementById("expense")
 
 const list = document.getElementById("list")
 
-let transactions = [];
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+function saveToLocalStorage() {
+    localStorage.setItem("transactions",JSON.stringify(transactions));
+}
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -22,6 +26,8 @@ form.addEventListener("submit", (e) => {
     }
 
     transactions.push(transaction)
+
+    saveToLocalStorage();
 
     updateUI();
 
@@ -63,5 +69,9 @@ function deleteTransaction(id){
         return item.id !== id;
     })
 
+    saveToLocalStorage();
+
     updateUI();
 }
+
+updateUI();
